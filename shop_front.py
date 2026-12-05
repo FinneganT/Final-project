@@ -83,6 +83,16 @@ def missing_required(cart):
             missing.append(category)
     return missing
 
+
+def show_cart(cart):
+    number = 1
+    for item in cart:
+        print(f"{number}: {item.name} - ${item.price:.2f}")
+        number = number + 1
+        subtotal = calculate_totals(cart[0])
+        print(f"Subtotal for current cart: $[subtotal:.2f]")
+
+
 def main():
     cart = []
 
@@ -106,9 +116,36 @@ def main():
         choice = input("Enter a choice:\n").strip().upper()
 
         if choice == "Q":
+            print("Thank you for stopping by. Come back soon!")
             break
-        if choice.isdigit() and 1 <=int(choice) <= len(CATEGORIES):
-            items = items_in(CATEGORIES[int(choice) - 1])
+
+        elif choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES):
+            ITEMS = items_in(CATEGORIES[int(choice) - 1])
+
+            print("=" * 60)
+            number = 1
+            selection =  input("Choose one (Enter to go)").strip()
+            if selection.isdigit() and 1 <= int(selection) <= len(ITEMS):
+                item = ITEMS[int(selection) - 1]
+                if item.stock == 0:
+                    print("Sorry, this item is all sold out😭")
+                else:
+                    item.stock = item.stock - 1
+                    cart.append(item)
+                    print(f"Added {item.name}, to your cart")
+            elif selection !="":
+                print("Invalid choice")
+            for item in ITEMS:
+                if item.stock == 0:
+                    print(f"{number}: {item.name} - Out of stock😭")
+                else:
+                    print(f"{number}: {item.name} - ${item.price:.2f} {item.stock} left")
+                number += 1
+        elif choice == "v":
+            if not cart:
+                print("Your cart is empty")
+            else:
+                show_cart(cart)
 
 if __name__ == "__main__":
     main()

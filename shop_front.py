@@ -1,0 +1,114 @@
+"""
+Name:       Finnegan Sutherland
+section:    7
+purpose:    Create a store front and calculates total
+"""
+import random
+
+"""CONSTANTS"""
+
+STORE_NAME = "PC-Picker"
+TAX = .065
+SHIPPING_COST = 5.99
+FREE_SHIPPING_OVER = 1500.00
+REQUIRED = ["Motherboard", "CPU", "RAM", "Storage", "Case"]
+
+class Item:
+    def __init__(self, name, price, category):
+        self.name = name
+        self.price = price
+        self.category = category
+        self.stock = random.randint(0, 5)
+
+ITEM = [
+    Item("MSI B850M-A Pro", 169.99, "Motherboard"),
+    Item("Gigabyte X870 Aorus Stealth AMD", 309.99, "Motherboard"),
+    Item("Asus B850M-Plus TUF Gaming", 259.99, "Motherboard"),
+
+    Item("Intel Core Ultra 9", 593.49, "CPU"),
+    Item("AMD Ryzen 7", 479.00, "CPU"),
+    Item("Intel Core Ultra 5", 167.49, "CPU"),
+
+    Item("Corsair Vengeance LPX 32 GB DDR4", 242.99, "RAM"),
+    Item("Corsair Vengeance LPX 32 GB DDR5", 369.99, "RAM"),
+    Item("Corsair Vengeance 32GB DDR5", 349.99, "RAM"),
+
+    Item("Samsung 990 Pro 2TB", 242.99, "Storage"),
+    Item("Crucial P310 2TB", 259.99, "Storage"),
+    Item("Samsung 990 Pro 2TB (Heatsink)", 399.99, "Storage"),
+
+    Item("Gigabyte GeForce RTX 5050", 317.99, "GPU"),
+    Item("PNY GeForce RTX 5080", 1289.99, "GPU"),
+    Item("MSI Nvidia GeFroce RTX 5070", 679.99, "GPU"),
+
+    Item("Air Cooling", 150.00,"Cooling System"),
+    Item("Liquid Cooling", 200.00, " Cooling System"),
+    Item("Custom Loop Cooling", 350.00,"Cooling System"),
+
+    Item("Card Board Box", 0.00, "Case"),
+    Item("NZXT H6 Flow ATX Mid Tower (Black)", 99.99, "Case"),
+    Item("NZXT H9 Flow 2025 ATX Mid Tower (White)", 119.99, "Case"),  
+]
+
+CATEGORIES = ["Motherboard", "CPU", "RAM", "Storage", "GPU", "Cooling System", "Case"]
+
+
+def items_in(category):
+    found = []
+    for item in ITEM:
+        if item.category == category:
+            found.append(item)
+    return found
+
+
+def calculate_totals(cart):
+    subtotal = 0
+    for item in cart:
+        subtotal = subtotal + item.price
+    tax = subtotal * TAX
+    if subtotal >= FREE_SHIPPING_OVER:
+        shipping = 0
+    else:
+        shipping = SHIPPING_COST
+        total = subtotal + tax + shipping
+        return subtotal, tax, shipping, total
+
+def missing_required(cart):
+    have = []
+    for item in cart:
+        have.append(item.category)
+    missing = []
+    for category in REQUIRED:
+        if category not in have:
+            missing.append(category)
+    return missing
+
+def main():
+    cart = []
+
+    while True:
+        print("=" * 30 + f"{STORE_NAME}" + "=" * 30)
+        number = 1
+
+        for category in CATEGORIES:
+            print(f"{number}: {category}")
+            number = number + 1
+
+        print("")
+        print("P: Preset Builds")
+        print("V: View Cart")
+        print("R: Remove one item")
+        print("X: Clear whole cart")
+        print("C: Checkout")
+        print("Q: Leave, nothing was bought!")
+        print("=" * 60)
+
+        choice = input("Enter a choice:\n").strip().upper()
+
+        if choice == "Q":
+            break
+        if choice.isdigit() and 1 <=int(choice) <= len(CATEGORIES):
+            items = items_in(CATEGORIES[int(choice) - 1])
+
+if __name__ == "__main__":
+    main()

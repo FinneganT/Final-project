@@ -118,13 +118,19 @@ def main():
         if choice == "Q":
             print("Thank you for stopping by. Come back soon!")
             break
-
         elif choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES):
             ITEMS = items_in(CATEGORIES[int(choice) - 1])
 
             print("=" * 60)
             number = 1
-            selection =  input("Choose one (Enter to go)").strip()
+            for item in ITEMS:
+                if item.stock == 0:
+                    print(f"{number}: {item.name} - Out of stock😭")
+                else:
+                    print(f"{number}: {item.name} - ${item.price:.2f} {item.stock} left")
+                number += 1
+
+            selection = input("Choose one (Enter to go)").strip()
             if selection.isdigit() and 1 <= int(selection) <= len(ITEMS):
                 item = ITEMS[int(selection) - 1]
                 if item.stock == 0:
@@ -135,17 +141,10 @@ def main():
                     print(f"Added {item.name}, to your cart")
             elif selection !="":
                 print("Invalid choice")
-            for item in ITEMS:
-                if item.stock == 0:
-                    print(f"{number}: {item.name} - Out of stock😭")
-                else:
-                    print(f"{number}: {item.name} - ${item.price:.2f} {item.stock} left")
-                number += 1
-        elif choice == "v":
+        elif choice == "V":
             if not cart:
                 print("Your cart is empty")
             else:
                 show_cart(cart)
-
-if __name__ == "__main__":
-    main()
+        if __name__ == "__main__":
+            main()

@@ -102,7 +102,6 @@ def missing_required(cart):
 def show_cart(cart):
     if not cart:
         print("Your cart is empty")
-        return
 
     subtotal, total = calculate_totals(cart)
     number = 1
@@ -125,8 +124,7 @@ def main():
         for category in CATEGORIES:
             print(f"{number}: {category}")
             number = number + 1
-
-        print("")
+        print("-" * 60)
         print("P: Preset Builds")
         print("V: View Cart")
         print("R: Remove one item")
@@ -136,7 +134,7 @@ def main():
         print("=" * 60)
 
         choice = input("Enter a choice:\n").strip().upper()
-
+        print("-" * 60)
         if choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES):
             items = items_in(CATEGORIES[int(choice) - 1])
 
@@ -148,8 +146,8 @@ def main():
                 else:
                     print(f"{number}: {item.name} - ${item.price:.2f} {item.stock} left")
                 number += 1
-
-            selection = input("Choose one (Enter to go):\n ").strip()
+            print("-" * 60)
+            selection = input("Choose one (Enter to leave to menu):\n ").strip()
             if selection.isdigit() and 1 <= int(selection) <= len(items):
                 item = items[int(selection) - 1]
                 if item.stock == 0:
@@ -160,12 +158,22 @@ def main():
                     print(f"Added {item.name}, to your cart")
             elif selection !="":
                 print("Invalid choice")
+                
         elif choice == "P":
-            print("=" * 60)
-            number = 1
-            selection = input("Select a preset:\n").strtip()
+            for preset in PRESETS:
+                number = 1
+                print(f"{number}: {preset['Name']}")
+                number += 1
+
+            selection = input("Select a preset:\n").strip()
             if selection.isdigit() and 1 <= int(selection) <= len(PRESETS):
-                item = items[int(selection) - 1]
+                preset = PRESETS[int(selection) - 1]
+                for item in preset["Items"]:
+                    print(f"{item.name} - ${item.price:.2f}")
+                    cart.append(item)
+            else:
+                print("Invalid option")
+            
             
 
         elif choice == "V":
@@ -178,9 +186,12 @@ def main():
             for item in cart:
                 print(f"{number}: {item.name} - ${item.price:.2f}")
                 number += 1
+            
             remove_input = str(input("What item would you like to remove?\n"))
             if remove_input.isdigit() and 1 <= int(remove_input) <= len(cart):
                 cart.pop(int(remove_input) - 1)
+                print(f"{item.name} was removed from your cart")
+                
                 
             elif cart == []:
                 print("Your cart is empty")
@@ -198,27 +209,46 @@ def main():
             elif second_chance == "no":
                 print("Have fun with your shopping excursion!")
         elif choice =="C":
-
-            if not cart:
-                print("Your cart is empty")
-            number = 1
-            for item in cart:
-               print(f"{number}: {item.name} - ${item.price:.2f}")
-               number = number + 1
+            missing = missing_required()
+            print(f"You are missing: {missing} items. Are you sure you want to procced? (Yes / No)")
+            if confirmation == "No":
+                print("Thats alright😊")
+                selection = input("Would you like to continue shopping or leave? (Yes / No)")
+                if selection == "Yes":
+                    continue
+                if selection == "No":
+                    print("Thank you for your time!")
+                    break     
+            if confirmation == "Yes": 
+                if not cart:
+                    ("Your cart is empty")
+                number += 1
+                for item in cart:
+                    print(f"{number}: {item.name} - ${item.price:.2f}")
+                    number += 1
             
-            confirmation = input("Is the listed cart accurate? (Yes / No): ")
-            if confirmation == "yes":
-               print("Hi")
-               more_shopping = input("Would you like to contiune shopping? (Yes / No): ")
-               if more_shopping == "Yes":
+                confirmation = input("Is the listed cart accurate? (Yes / No): ")
+                if confirmation == "yes":
+                        print("Hi")
+                more_shopping = input("Would you like to contiune shopping? (Yes / No): ")
+                if more_shopping == "Yes":
                    print("Hi")
                    pass
-               else:
+                else:
                    break
 
         elif choice == "Q":
-            print("Thank you for stopping by. Come back soon!")
-            break
+            if not cart:
+                print("Thank you for stopping by. Come back soon!")
+                break
+            else:
+                confirmation = input("There are items in your cart still, are you sure you want to leave (Yes / No)\n").strip()
+                if confirmation == "Yes":
+                    print("We appricate your time, see you next time😔")
+                    break
+                else:
+                    print("Enjoy your continued shopping")
+                    continue
 
 if __name__ == "__main__":
     main()

@@ -182,7 +182,7 @@ def main():
                if more_shopping == "Yes":
                    print("Hi")
                    pass
-                else:
+               else:
                    break
 
            

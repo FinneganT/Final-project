@@ -1,12 +1,21 @@
 """
+=================================================================
 Name:       Finnegan Sutherland
 section:    7
-purpose:    Create a store front and calculates total
+purpose:    Buy pc parts and then get your total for those items
+Input:      Asks for the user inputs to get the items they want 
+            and to navigate the user interface
+output:     You total for shopping
+PSA:        Not all parts may be real or have realistic prices
+==================================================================
 """
 import random
 
-"""CONSTANTS"""
-
+"""
+===========
+CONSTANTS
+===========
+"""
 STORE_NAME = "PC-Picker"
 TAX = .065
 SHIPPING_COST = 5.99
@@ -18,7 +27,7 @@ class Item:
         self.name = name
         self.price = price
         self.category = category
-        self.stock = random.randint(0, 5)
+        self.stock = random.randint(1,10)
 
 ITEM = [
     Item("MSI B850M-A Pro", 169.99, "Motherboard"),
@@ -52,7 +61,12 @@ ITEM = [
 
 CATEGORIES = ["Motherboard", "CPU", "RAM", "Storage", "GPU", "Cooling System", "Case"]
 
-PRESETS = []
+PRESETS = [
+    {"Name": "Budget", "Items": [ITEM[0], ITEM[5], ITEM[6], ITEM[9], ITEM[12], ITEM[15], ITEM[18]]},
+    {"Name": "Mid-Tier", "Items": [ITEM[2], ITEM[4], ITEM[8], ITEM[10], ITEM[14], ITEM[16], ITEM[19]]},
+    {"Name": "Extreme", "Items":[ITEM[1], ITEM[3], ITEM[7], ITEM[11], ITEM[13], ITEM[17], ITEM[20]]},
+]
+
 
 def items_in(category):
     found = []
@@ -140,6 +154,7 @@ def main():
             elif selection !="":
                 print("Invalid choice")
         #elif choice == "P":
+
         elif choice == "V":
             if cart == []:
                 print("Your cart is empty")

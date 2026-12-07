@@ -52,6 +52,7 @@ ITEM = [
 
 CATEGORIES = ["Motherboard", "CPU", "RAM", "Storage", "GPU", "Cooling System", "Case"]
 
+PRESETS = []
 
 def items_in(category):
     found = []
@@ -71,7 +72,7 @@ def calculate_totals(cart):
     else:
         shipping = SHIPPING_COST
         total = subtotal + tax + shipping
-        return subtotal, tax, shipping, total
+        return subtotal
 
 def missing_required(cart):
     have = []
@@ -89,8 +90,8 @@ def show_cart(cart):
     for item in cart:
         print(f"{number}: {item.name} - ${item.price:.2f}")
         number = number + 1
-        subtotal = calculate_totals(cart[0])
-        print(f"Subtotal for current cart: $[subtotal:.2f]")
+        subtotal = calculate_totals(cart)
+    print(f"Subtotal for current cart: ${subtotal:.2f}")
 
 
 def main():
@@ -115,24 +116,21 @@ def main():
 
         choice = input("Enter a choice:\n").strip().upper()
 
-        if choice == "Q":
-            print("Thank you for stopping by. Come back soon!")
-            break
-        elif choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES):
-            ITEMS = items_in(CATEGORIES[int(choice) - 1])
+        if choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES):
+            items = items_in(CATEGORIES[int(choice) - 1])
 
             print("=" * 60)
             number = 1
-            for item in ITEMS:
+            for item in items:
                 if item.stock == 0:
                     print(f"{number}: {item.name} - Out of stock😭")
                 else:
                     print(f"{number}: {item.name} - ${item.price:.2f} {item.stock} left")
                 number += 1
 
-            selection = input("Choose one (Enter to go)").strip()
-            if selection.isdigit() and 1 <= int(selection) <= len(ITEMS):
-                item = ITEMS[int(selection) - 1]
+            selection = input("Choose one (Enter to go):\n ").strip()
+            if selection.isdigit() and 1 <= int(selection) <= len(items):
+                item = items[int(selection) - 1]
                 if item.stock == 0:
                     print("Sorry, this item is all sold out😭")
                 else:
@@ -141,10 +139,57 @@ def main():
                     print(f"Added {item.name}, to your cart")
             elif selection !="":
                 print("Invalid choice")
+        #elif choice == "P":
         elif choice == "V":
-            if not cart:
+            if cart == []:
                 print("Your cart is empty")
             else:
                 show_cart(cart)
-        if __name__ == "__main__":
-            main()
+        elif choice == "R":
+            number = 1
+            
+            for item in cart:
+                print(f"{number}: {item.name} - ${item.price:.2f}")
+                number += 1
+            remove_input = str(input("What item would you like to remove?\n"))
+            if remove_input.isdigit() and 1 <= int(remove_input) <= len(cart):
+                remove = cart.pop(int(remove_input) - 1)
+            elif cart == []:
+                print("Your cart is empty")
+        elif choice == "X":
+            number = 1
+            print("=" * 60)
+            for item in cart:
+                print(f"{number}: {item.name} - ${item.price:.2f}")
+                number += 1
+            print("Are you sure you want to clear your cart?")
+            second_chance = input("yes / no:\n").strip()
+            print("-" * 60)
+            if second_chance == "yes":
+                cart.clear()
+            elif second_chance == "no":
+                print("Have fun with your shopping excursion!")
+        elif choice =="C":
+            number = 1
+            for item in cart:
+               print(f"{number}: {item.name} - ${item.price:.2f}")
+               number = number + 1
+            
+            confirmation = input("Is the listed cart accurate? (Yes / No): ")
+            if confirmation == "yes":
+               print("Hi")
+               more_shopping = input("Would you like to contiune shopping? (Yes / No): ")
+               if more_shopping == "Yes":
+                   print("Hi")
+                   pass
+                else:
+                   break
+
+           
+
+        elif choice == "Q":
+                    print("Thank you for stopping by. Come back soon!")
+                    break
+
+if __name__ == "__main__":
+    main()

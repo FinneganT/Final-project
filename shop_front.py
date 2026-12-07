@@ -86,7 +86,7 @@ def calculate_totals(cart):
     else:
         shipping = SHIPPING_COST
     total = subtotal + tax + shipping
-    return subtotal
+    return subtotal, total
 
 def missing_required(cart):
     have = []
@@ -100,12 +100,19 @@ def missing_required(cart):
 
 
 def show_cart(cart):
+    if not cart:
+        print("Your cart is empty")
+        return
+
+    subtotal, total = calculate_totals(cart)
     number = 1
     for item in cart:
         print(f"{number}: {item.name} - ${item.price:.2f}")
         number = number + 1
         subtotal = calculate_totals(cart)
-    print(f"Subtotal for current cart: ${subtotal:.2f}")
+        
+    print(f"Subtotal: ${subtotal:.2f}")
+    print(f"Total: ${total:.2f}")
 
 
 def main():
@@ -153,12 +160,14 @@ def main():
                     print(f"Added {item.name}, to your cart")
             elif selection !="":
                 print("Invalid choice")
-        #elif choice == "P":
-            
+        elif choice == "P":
+            print("=" * 60)
+            number = 1
+            selection = input("Select a preset:\n").strtip()
+            if selection.isdigit() and 1 <= int(selection) <= len(PRESETS):
+                item = items[int(selection) - 1]
+
         elif choice == "V":
-            if cart == []:
-                print("Your cart is empty")
-            else:
                 show_cart(cart)
         elif choice == "R":
             number = 1
@@ -168,7 +177,8 @@ def main():
                 number += 1
             remove_input = str(input("What item would you like to remove?\n"))
             if remove_input.isdigit() and 1 <= int(remove_input) <= len(cart):
-                remove = cart.pop(int(remove_input) - 1)
+                cart.pop(int(remove_input) - 1)
+                
             elif cart == []:
                 print("Your cart is empty")
         elif choice == "X":

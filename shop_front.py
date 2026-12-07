@@ -109,7 +109,7 @@ def show_cart(cart):
     for item in cart:
         print(f"{number}: {item.name} - ${item.price:.2f}")
         number = number + 1
-        subtotal = calculate_totals(cart)
+        subtotal, total = calculate_totals(cart)
         
     print(f"Subtotal: ${subtotal:.2f}")
     print(f"Total: ${total:.2f}")
@@ -166,9 +166,12 @@ def main():
             selection = input("Select a preset:\n").strtip()
             if selection.isdigit() and 1 <= int(selection) <= len(PRESETS):
                 item = items[int(selection) - 1]
+            
 
         elif choice == "V":
-                show_cart(cart)
+                cart = show_cart(cart)
+                print(cart)
+                
         elif choice == "R":
             number = 1
             
@@ -195,6 +198,9 @@ def main():
             elif second_chance == "no":
                 print("Have fun with your shopping excursion!")
         elif choice =="C":
+
+            if not cart:
+                print("Your cart is empty")
             number = 1
             for item in cart:
                print(f"{number}: {item.name} - ${item.price:.2f}")

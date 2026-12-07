@@ -85,8 +85,8 @@ def calculate_totals(cart):
         shipping = 0
     else:
         shipping = SHIPPING_COST
-        total = subtotal + tax + shipping
-        return subtotal
+    total = subtotal + tax + shipping
+    return subtotal
 
 def missing_required(cart):
     have = []
@@ -154,7 +154,7 @@ def main():
             elif selection !="":
                 print("Invalid choice")
         #elif choice == "P":
-
+            
         elif choice == "V":
             if cart == []:
                 print("Your cart is empty")
@@ -200,11 +200,9 @@ def main():
                else:
                    break
 
-           
-
         elif choice == "Q":
-                    print("Thank you for stopping by. Come back soon!")
-                    break
+            print("Thank you for stopping by. Come back soon!")
+            break
 
 if __name__ == "__main__":
     main()

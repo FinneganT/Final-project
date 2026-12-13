@@ -104,14 +104,41 @@ def show_cart(cart):
 
     subtotal, total = calculate_totals(cart)
     number = 1
+    print("=" * 30 + " Cart " + "=" * 30)
     for item in cart:
         print(f"{number}: {item.name} - ${item.price:.2f}")
         number = number + 1
         subtotal, total = calculate_totals(cart)
-        
+
+    
+    print("-" * 60)
     print(f"Subtotal: ${subtotal:.2f}")
     print(f"Total: ${total:.2f}")
 
+def receipt(cart):
+    print("=" * 30 + " RECEIPT " + "=" * 30)
+    print("")
+
+    subtotal = 0
+    for item in cart:
+        print(f"{item.name} - ${item.price} ")
+        subtotal += item.price
+
+    tax = TAX * subtotal
+
+    
+    if subtotal >= FREE_SHIPPING_OVER:
+        shipping = 0
+    else:
+        shipping = SHIPPING_COST
+
+    total = subtotal + tax + shipping
+    print("-" * 60)
+    print(f"Subtotal - ${subtotal:.2f} ")
+    print(f"Tax - ${tax:.2f} ")
+    print(f"Shipping - ${shipping:.2f}")
+    print(f"Total - ${total:.2f}")
+    print("=" * 60)
 
 def main():
     cart = []
@@ -137,7 +164,6 @@ def main():
         if choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES):
             items = items_in(CATEGORIES[int(choice) - 1])
 
-            print("=" * 60)
             number = 1
             for item in items:
                 if item.stock == 0:
@@ -232,13 +258,15 @@ def main():
                 continue
 
             show_cart(cart)
-            confirmation = input("Is the listed cart accurate? (Yes /No)\n").strip().lower()
-
+            confirmation = input("Is the listed cart accurate? (Yes / No)\n").strip().lower()
             if confirmation == "yes":
+                receipt(cart)
+                print("Thank you for shopping, we value your purchase!🙂")
+                break
                 
-                more_shopping = input("Would you like to continue shopping? (Yes /No)").strip().lower()
-                if more_shopping != "yes":
-                    break
+                
+                
+                
 
         elif choice == "Q":
             if not cart:
@@ -246,7 +274,7 @@ def main():
                 break
             else:
                 confirmation = input("There are items in your cart still, are you sure you want to leave (Yes / No)\n").strip()
-                if confirmation == "Yes":
+                if confirmation == "yes":
                     print("We appricate your time, see you next time😔")
                     break
                 else:

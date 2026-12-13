@@ -50,7 +50,7 @@ ITEM = [
     Item("MSI Nvidia GeFroce RTX 5070", 679.99, "GPU"),
 
     Item("Air Cooling", 150.00,"Cooling System"),
-    Item("Liquid Cooling", 200.00, " Cooling System"),
+    Item("Liquid Cooling", 200.00, "Cooling System"),
     Item("Custom Loop Cooling", 350.00,"Cooling System"),
 
     Item("Card Board Box", 0.00, "Case"),
@@ -252,10 +252,12 @@ def main():
                 continue
 
             missing = missing_required(cart)
-            print(f"you are missing: {','.join(missing)}")
-            confirmation = input("Are you sure you want to proceed? (Yes / No)\n").strip().lower()
-            if confirmation != "yes":
-                continue
+
+            if missing:
+                print(f"you are missing: {','.join(missing)}")
+                confirmation = input("Are you sure you want to proceed? (Yes / No)\n").strip().lower()
+                if confirmation != "yes":
+                    continue
 
             show_cart(cart)
             confirmation = input("Is the listed cart accurate? (Yes / No)\n").strip().lower()

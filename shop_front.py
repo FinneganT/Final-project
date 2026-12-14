@@ -100,7 +100,7 @@ def missing_required(cart):
 
 def show_cart(cart):
     if not cart:
-        print("Your cart is empty")
+        print("Your cart is empty.")
         return
     
     number = 1
@@ -144,7 +144,7 @@ def main():
     cart = []
 
     while True:
-        print("=" * 30 + f"{STORE_NAME}" + "=" * 30)
+        print("=" * 30 + f" {STORE_NAME} " + "=" * 30)
         number = 1
 
         for category in CATEGORIES:
@@ -186,6 +186,7 @@ def main():
                 
         elif choice == "P":
             number = 1
+            print("=" * 30 + " Presets " + "=" * 30)
             for preset in PRESETS:
                 print(f"{number}: {preset['Name']}")
                 number += 1
@@ -200,28 +201,28 @@ def main():
                         cart.append(item)
                     
                 else:   
-                    print("This preset has a item out of stock.")
+                    print("This preset has an item out of stock.")
             else:
                 print("Invalid option")
             
             
         elif choice == "V":
                 if not cart:
-                    print("Your cart is empty")
+                    print("Your cart is empty.")
                 else:
                     show_cart(cart)
                 
         elif choice == "R":
             if not cart:
-                print("Your cart is empty")
+                print("Your cart is empty.")
                 continue
 
             number = 1
-            
+            print("=" * 30 + " One item removal " + "=" * 30)
             for item in cart:
                 print(f"{number}: {item.name} - ${item.price:.2f}")
                 number += 1
-            
+            print("-" * 60)
             remove_input = input("What item would you like to remove?\n").lower().strip()
             if remove_input.isdigit() and 1 <= int(remove_input) <= len(cart):
                 removed_item = cart.pop(int(remove_input) - 1)
@@ -231,11 +232,16 @@ def main():
                 print("Invalid choice")
 
         elif choice == "X":
+            if not cart:
+                print("Your cart is empty.")
+                continue
+
             number = 1
-            print("=" * 60)
+            print("=" * 30 + " Cart removal " + "=" * 30)
             for item in cart:
                 print(f"{number}: {item.name} - ${item.price:.2f}")
                 number += 1
+            print("-" * 60)
             print("Are you sure you want to clear your cart?")
             second_chance = input("yes / no:\n").lower().strip()
             print("-" * 60)
@@ -248,13 +254,13 @@ def main():
 
         elif choice =="C":
             if not cart:
-                print("Your cart is empty")
+                print("Your cart is empty.")
                 continue
 
             missing = missing_required(cart)
 
             if missing:
-                print(f"you are missing: {','.join(missing)}")
+                print(f"you are missing: {', '.join(missing)}")
                 confirmation = input("Are you sure you want to proceed? (Yes / No)\n").lower().strip()
                 if confirmation != "yes":
                     continue
@@ -277,7 +283,7 @@ def main():
             else:
                 confirmation = input("There are items in your cart still, are you sure you want to leave (Yes / No)\n").lower().strip()
                 if confirmation == "yes":
-                    print("We appricate your time, see you next time😔")
+                    print("We appreciate your time, see you next time😔")
                     break
                 else:
                     print("Enjoy your continued shopping experience")
